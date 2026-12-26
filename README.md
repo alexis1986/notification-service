@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/alexis1986/notification-service/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alexis1986/notification-service/actions/workflows/ci.yml)
 
-Servicio de notificaciones multi-tenant y multi-canal (email, WhatsApp, push) con entrega asíncrona confiable. Está construido con Spring Boot 4.1 y Java 21 sobre una arquitectura hexagonal, y corre en Kubernetes (DigitalOcean) con GitOps.
+Servicio de notificaciones multi-tenant y multi-canal (email, WhatsApp, push) con entrega asíncrona confiable. Está construido con Spring Boot 4.1 y Java 21 sobre una arquitectura hexagonal, y corre en Kubernetes con GitOps.
 
 **Demo en vivo:** [notifications.alexdevvv.com/swagger-ui.html](https://notifications.alexdevvv.com/swagger-ui.html)
 
@@ -41,7 +41,7 @@ flowchart LR
 flowchart TB
     client["Aplicación cliente"]
 
-    subgraph k8s["Kubernetes (DOKS) · namespace notification-service"]
+    subgraph k8s["Kubernetes · namespace notification-service"]
         ingress["Ingress NGINX<br/>TLS + rate limit"]
         subgraph pod["Pod notification-service"]
             api["API REST<br/><i>Spring MVC</i>"]
@@ -144,7 +144,7 @@ flowchart LR
     ci --> ghcr["GHCR<br/>imagen firmada"]
     ghcr --> iu["Argo CD Image Updater<br/>fija el digest en Git"]
     iu --> argo["Argo CD<br/>sincroniza el chart"]
-    argo --> k8s["DOKS"]
+    argo --> k8s["Kubernetes"]
 ```
 
 - **Helm chart propio.** PostgreSQL corre como StatefulSet con un volumen de bloque. TLS con cert-manager y Let's Encrypt; DNS con Terraform.
